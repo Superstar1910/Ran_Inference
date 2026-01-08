@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ran Inference™ — AI Decisions on Demand</title>
+  <meta name="description" content="Ran Inference delivers AI inference as a metered service: KYC OCR, Face Match, Fraud Score, Speech-to-Text, Video Summaries, Smart Vision." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#101827;
+      --muted:#92a3b8;
+      --text:#e8eef7;
+      --line:rgba(255,255,255,.10);
+      --accent:#5eead4;
+      --accent2:#60a5fa;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius:18px;
+      --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(96,165,250,.18), transparent 55%),
+        radial-gradient(900px 500px at 85% 20%, rgba(94,234,212,.14), transparent 55%),
+        radial-gradient(700px 500px at 50% 90%, rgba(96,165,250,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 16px; border:1px solid var(--line);
+      background:rgba(16,24,39,.65); backdrop-filter: blur(10px);
+      border-radius:999px; box-shadow: var(--shadow);
+      position:sticky; top:14px; z-index:50;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border:1px solid var(--line);
+      border-radius:999px; color:var(--muted); font-size:12px;
+    }
+    .dot{width:8px; height:8px; border-radius:999px; background:linear-gradient(135deg, var(--accent), var(--accent2))}
+    .navlinks{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .navlinks a{
+      text-decoration:none; color:var(--muted); font-weight:600; font-size:13px;
+      padding:8px 10px; border-radius:999px;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .cta{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:999px; font-weight:700;
+      text-decoration:none; border:1px solid rgba(94,234,212,.35);
+      background:linear-gradient(135deg, rgba(94,234,212,.15), rgba(96,165,250,.12));
+      box-shadow: 0 10px 30px rgba(94,234,212,.10);
+      white-space:nowrap;
+    }
+    .cta:hover{transform: translateY(-1px)}
+    .hero{
+      padding:56px 0 10px;
+      display:grid; grid-template-columns: 1.15fr .85fr;
+      gap:26px; align-items:start;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted); font-weight:650; font-size:13px;
+      background:rgba(16,24,39,.55);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px; line-height:1.08; letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0 0 18px; color:var(--muted); font-size:16px; max-width:60ch;
+    }
+    .heroActions{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 0}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px; border-radius:12px; border:1px solid var(--line);
+      background:rgba(16,24,39,.70); text-decoration:none; font-weight:750;
+    }
+    .btn:hover{background:rgba(255,255,255,.06)}
+    .btn.primary{
+      border:1px solid rgba(96,165,250,.35);
+      background:linear-gradient(135deg, rgba(96,165,250,.20), rgba(94,234,212,.10));
+    }
+    .panel{
+      border:1px solid var(--line);
+      background:rgba(16,24,39,.68);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .panel h3{margin:0 0 8px; font-size:14px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.9px}
+    .mini{color:var(--muted); font-size:13px; margin:0}
+    .list{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+    .li{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px; border-radius:14px; border:1px solid var(--line);
+      background:rgba(11,15,23,.40);
+    }
+    .icon{
+      width:34px; height:34px; border-radius:12px;
+      background:linear-gradient(135deg, rgba(94,234,212,.18), rgba(96,165,250,.14));
+      border:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:center;
+      flex:0 0 auto;
+    }
+    .li strong{display:block; font-size:14px}
+    .li span{display:block; color:var(--muted); font-size:13px; margin-top:2px}
+    section{padding:34px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .sectionTitle h2{margin:0; font-size:22px; letter-spacing:-.2px}
+    .sectionTitle p{margin:0; color:var(--muted); font-size:14px; max-width:70ch}
+    .grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:rgba(16,24,39,.66);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 34px rgba(0,0,0,.35);
+      min-height: 170px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .meta{color:var(--muted); font-size:13px; margin:0 0 10px}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px;
+      border:1px solid var(--line); color:var(--muted);
+      background:rgba(11,15,23,.40);
+    }
+    .pricing{
+      display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px;
+    }
+    .price{
+      padding:18px; border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:rgba(16,24,39,.66);
+      box-shadow: var(--shadow);
+    }
+    .price h3{margin:0 0 6px}
+    .price .tag{margin:0; color:var(--muted); font-size:13px}
+    .price ul{margin:12px 0 0; padding-left:18px; color:var(--muted); font-size:13px}
+    .price .unit{margin-top:12px; font-weight:850}
+    .twoCol{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .contact{
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:14px; align-items:start;
+    }
+    label{display:block; font-size:12px; color:var(--muted); font-weight:750; margin-bottom:6px}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(11,15,23,.45);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .note{color:var(--muted); font-size:12px; margin-top:10px}
+    footer{
+      padding:22px 0 38px;
+      color:var(--muted);
+      font-size:12px;
+      border-top:1px solid var(--line);
+      margin-top:24px;
+    }
+    .footerRow{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center}
+    .smallLinks a{color:var(--muted); text-decoration:none; margin-right:12px}
+    .smallLinks a:hover{color:var(--text)}
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr; padding-top:36px}
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      .pricing{grid-template-columns: 1fr}
+      .twoCol{grid-template-columns: 1fr}
+      .contact{grid-template-columns: 1fr}
+      h1{font-size:36px}
+      .nav{border-radius:16px}
+    }
+    @media (max-width: 560px){
+      .grid{grid-template-columns: 1fr}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Ran Inference™</span>
+        <span class="badge"><span class="dot"></span> Pay-per-use Edge AI</span>
+      </div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#products">Products</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How it works</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="cta" href="#contact">Request a Pilot</a>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div>
+          <div class="kicker">
+            <span class="dot"></span>
+            <span>AI decisions on demand — billed only when used</span>
+          </div>
+
+          <h1>Inference-as-a-Service for regulated, low-connectivity environments.</h1>
+          <p class="sub">
+            Ran Inference™ delivers production-ready AI capabilities—KYC OCR, Face Match, Fraud Scoring,
+            Speech-to-Text, Video Summaries, and Smart Vision—via simple APIs or managed deployments.
+            Run inference at the edge (Jetson) or centrally (local server) to meet privacy, latency, and sovereignty requirements.
+          </p>
+
+          <div class="heroActions">
+            <a class="btn primary" href="#products">View Product Catalogue</a>
+            <a class="btn" href="#how">See How It Works</a>
+          </div>
+
+          <p class="note">
+            Designed for banks, broadcasters, hospitals, utilities, and public-sector operators. Delivered as a managed service.
+          </p>
+        </div>
+
+        <aside class="panel" aria-label="Quick value points">
+          <h3>Why Ran Inference</h3>
+          <p class="mini">A practical, operator-first approach to AI deployment.</p>
+          <ul class="list">
+            <li class="li">
+              <div class="icon">⚡</div>
+              <div>
+                <strong>Low-latency decisions</strong>
+                <span>Run inference close to the data for instant outcomes.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="icon">🔒</div>
+              <div>
+                <strong>Data sovereignty</strong>
+                <span>Keep sensitive data on-site; sync metadata only.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="icon">📶</div>
+              <div>
+                <strong>Offline-tolerant</strong>
+                <span>Edge processing continues during connectivity outages.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="icon">🧾</div>
+              <div>
+                <strong>Pay-per-use</strong>
+                <span>Metered pricing by document, minute, transaction, or camera-hour.</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="products">
+        <div class="sectionTitle">
+          <div>
+            <h2>Product Catalogue</h2>
+            <p>Named services you can consume via API or as a managed deployment. Pricing is usage-based or subscription + usage.</p>
+          </div>
+          <div class="badge"><span class="dot"></span> Edge or Central inference</div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>KYC OCR API</h3>
+            <p class="meta">Extract fields from IDs, forms, and onboarding documents.</p>
+            <div class="pillrow">
+              <span class="pill">Unit: per document</span>
+              <span class="pill">Edge / Central</span>
+              <span class="pill">Banks • MFIs • NGOs</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Face Match API</h3>
+            <p class="meta">Verify identity with match confidence scoring.</p>
+            <div class="pillrow">
+              <span class="pill">Unit: per verification</span>
+              <span class="pill">Edge-first</span>
+              <span class="pill">Banks • Fintech • Telcos</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Fraud Score API</h3>
+            <p class="meta">Transaction or profile risk scoring for early fraud detection.</p>
+            <div class="pillrow">
+              <span class="pill">Unit: per transaction</span>
+              <span class="pill">Central</span>
+              <span class="pill">Banks • PSPs</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Speech-to-Text API</h3>
+            <p class="meta">Time-coded transcription for search, compliance, and reuse.</p>
+            <div class="pillrow">
+              <span class="pill">Unit: per audio minute</span>
+              <span class="pill">Central</span>
+              <span class="pill">Media • Call Centres</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Video Summarisation API</h3>
+            <p class="meta">Highlights, recaps, and key-moment extraction at scale.</p>
+            <div class="pillrow">
+              <span class="pill">Unit: per video hour</span>
+              <span class="pill">Edge ingest + Central</span>
+              <span class="pill">Broadcasters</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Smart Vision API</h3>
+            <p class="meta">CCTV intelligence for safety, PPE, intrusion, and anomalies.</p>
+            <div class="pillrow">
+              <span class="pill">Unit: per camera-hour</span>
+              <span class="pill">Edge</span>
+              <span class="pill">Industry • Utilities</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="sectionTitle">
+          <div>
+            <h2>Pricing Models</h2>
+            <p>Simple meters aligned to operational workflows. Exact rates depend on volume, deployment scope, and support level.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="price">
+            <h3>Pay-per-use</h3>
+            <p class="tag">Best for variable workloads and pilots.</p>
+            <ul>
+              <li>Pay per document, minute, transaction, or camera-hour</li>
+              <li>Usage reporting and monthly billing</li>
+              <li>Fast onboarding</li>
+            </ul>
+            <div class="unit">Metered by API calls</div>
+          </div>
+
+          <div class="price">
+            <h3>Subscription + usage</h3>
+            <p class="tag">Best for predictable operations.</p>
+            <ul>
+              <li>Monthly base fee (platform + support)</li>
+              <li>Included quota + discounted overage</li>
+              <li>Multi-site rollout friendly</li>
+            </ul>
+            <div class="unit">Base + meters</div>
+          </div>
+
+          <div class="price">
+            <h3>Enterprise bundles</h3>
+            <p class="tag">Best for institutions with SLA needs.</p>
+            <ul>
+              <li>Dedicated capacity</li>
+              <li>Security review + audit support</li>
+              <li>Custom integrations and rollout plan</li>
+            </ul>
+            <div class="unit">Custom contract</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="sectionTitle">
+          <div>
+            <h2>How It Works</h2>
+            <p>Deploy inference where it makes operational sense: at the edge for privacy/latency, centrally for batch and scale.</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="panel">
+            <h3>Edge Inference (Jetson)</h3>
+            <p class="mini">
+              Run models on-site—branches, facilities, and remote sites. Continue operating during outages.
+            </p>
+            <ul class="list">
+              <li class="li"><div class="icon">🏦</div><div><strong>Branch-ready</strong><span>KYC OCR, face match, local capture.</span></div></li>
+              <li class="li"><div class="icon">🏭</div><div><strong>Site monitoring</strong><span>Smart Vision for safety and intrusion.</span></div></li>
+              <li class="li"><div class="icon">🧠</div><div><strong>Sovereign by design</strong><span>Keep raw data on premises.</span></div></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Central Inference (Local server)</h3>
+            <p class="mini">
+              Batch processing and cross-site analytics hosted locally for cost control and governance.
+            </p>
+            <ul class="list">
+              <li class="li"><div class="icon">🎥</div><div><strong>Media pipelines</strong><span>Speech-to-text and video summarisation.</span></div></li>
+              <li class="li"><div class="icon">🧾</div><div><strong>Document intelligence</strong><span>Digitisation and searchable archives.</span></div></li>
+              <li class="li"><div class="icon">📊</div><div><strong>Usage reporting</strong><span>Quotas, billing, and governance dashboards.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sectors">
+        <div class="sectionTitle">
+          <div>
+            <h2>Where Ran Inference Fits</h2>
+            <p>Operator-first use cases with immediate ROI and clear owners.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Banking & MFIs</h3>
+            <p class="meta">KYC digitisation, verification, risk scoring, branch security.</p>
+            <div class="pillrow"><span class="pill">KYC OCR</span><span class="pill">Face Match</span><span class="pill">Fraud Score</span></div>
+          </div>
+          <div class="card">
+            <h3>Broadcasters</h3>
+            <p class="meta">Searchable archives, summaries, highlights, faster newsroom workflows.</p>
+            <div class="pillrow"><span class="pill">Speech-to-Text</span><span class="pill">Video Summary</span></div>
+          </div>
+          <div class="card">
+            <h3>Healthcare</h3>
+            <p class="meta">Digitise records, improve operational visibility, keep data on-site.</p>
+            <div class="pillrow"><span class="pill">KYC OCR</span><span class="pill">Smart Vision</span></div>
+          </div>
+          <div class="card">
+            <h3>Industry</h3>
+            <p class="meta">Safety compliance, intrusion detection, operational monitoring.</p>
+            <div class="pillrow"><span class="pill">Smart Vision</span></div>
+          </div>
+          <div class="card">
+            <h3>Utilities</h3>
+            <p class="meta">Site security, incident detection, asset monitoring integration.</p>
+            <div class="pillrow"><span class="pill">Smart Vision</span><span class="pill">Edge alerts</span></div>
+          </div>
+          <div class="card">
+            <h3>Public Sector</h3>
+            <p class="meta">Verification and digitisation with sovereignty and auditability.</p>
+            <div class="pillrow"><span class="pill">KYC OCR</span><span class="pill">Speech-to-Text</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="sectionTitle">
+          <div>
+            <h2>Request a Pilot</h2>
+            <p>We recommend a 2–4 week paid pilot to validate operational impact, security posture, and workflow fit.</p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="panel">
+            <h3>Pilot Request Form</h3>
+            <p class="mini">This form is a placeholder. Connect it to your preferred backend (Google Sheets, CRM, or email handler).</p>
+
+            <form onsubmit="event.preventDefault(); alert('Thanks — we will follow up shortly. (Connect this form to your backend.)');">
+              <div class="twoCol" style="margin-top:12px">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" placeholder="Full name" required />
+                </div>
+                <div>
+                  <label for="org">Organisation</label>
+                  <input id="org" name="org" placeholder="Company / institution" required />
+                </div>
+              </div>
+
+              <div class="twoCol" style="margin-top:12px">
+                <div>
+                  <label for="sector">Sector</label>
+                  <select id="sector" name="sector">
+                    <option>Banking / MFI</option>
+                    <option>Broadcaster / Media</option>
+                    <option>Healthcare</option>
+                    <option>Industry / Manufacturing</option>
+                    <option>Utilities</option>
+                    <option>Public Sector</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="service">Service of interest</label>
+                  <select id="service" name="service">
+                    <option>KYC OCR API</option>
+                    <option>Face Match API</option>
+                    <option>Fraud Score API</option>
+                    <option>Speech-to-Text API</option>
+                    <option>Video Summarisation API</option>
+                    <option>Smart Vision API</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:12px">
+                <label for="notes">What workflow are you trying to improve?</label>
+                <textarea id="notes" name="notes" placeholder="Describe your current process, pain points, and what success looks like."></textarea>
+              </div>
+
+              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px">
+                <button class="btn primary" type="submit">Submit pilot request</button>
+                <span class="note">Or email: <strong>hello@randocs.com</strong> (replace with your preferred contact)</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>What you receive</h3>
+            <ul class="list" style="margin-top:12px">
+              <li class="li"><div class="icon">🧩</div><div><strong>Pilot scope</strong><span>Use case definition, success metrics, and timeline.</span></div></li>
+              <li class="li"><div class="icon">🛡️</div><div><strong>Security overview</strong><span>Data flow, access controls, and auditability approach.</span></div></li>
+              <li class="li"><div class="icon">📦</div><div><strong>Deployment plan</strong><span>Edge or central inference, support model, and rollout options.</span></div></li>
+              <li class="li"><div class="icon">🧾</div><div><strong>Commercials</strong><span>Pilot fee + ongoing subscription/usage pricing.</span></div></li>
+            </ul>
+            <p class="note" style="margin-top:12px">
+              Tip: For regulated clients, lead with <strong>sovereignty</strong>, <strong>latency</strong>, and <strong>offline-tolerant operations</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footerRow">
+          <div><strong>Ran Inference™</strong> — AI Decisions on Demand</div>
+          <div class="smallLinks">
+            <a href="#products">Products</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Pilot</a>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          © <span id="y"></span> Ran. All rights reserved. Replace footer details with your company particulars.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
